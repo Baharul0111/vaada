@@ -86,7 +86,7 @@ _Measured 06 Dec 2026 17:28 IST · extraction model `gemini-3.5-flash` (cached),
 </details>
 <!-- EVAL:END -->
 
-Automated tests: `pytest` runs one test group per item in the goal (fake Gemini and fake Google/Jira; fast and free). `VAADA_LIVE_TESTS=1 pytest -m live` runs the real end-to-end checks: real Jira P0 noticed and re-planned, a real Gmail draft and a real Calendar event created after approval, and a real Gemini Live voice answer that names its sources.
+Automated tests: `pytest` runs one test group per item in the goal (fake Gemini and fake Google/Jira; fast and free). `VAADA_LIVE_TESTS=1 pytest -m live` runs the real end-to-end checks: real Jira P0 noticed and re-planned, a real Gmail draft and a real Calendar event created after approval, a real Gemini Live voice answer that names its sources, and the same question asked through the real page in Chromium with a fake microphone. `VAADA_URL=https://vaada-kqhl.onrender.com pytest -m deployed` checks that the public link and this GitHub page open without signing in.
 
 ## Run it yourself
 
@@ -100,7 +100,7 @@ uvicorn app.main:app --port 8000   # then open http://localhost:8000
 pytest                             # unit tests
 ```
 
-Rebuild the pre-read demo data (needs `GEMINI_API_KEY`): `python -m scripts.extract_demo`. Deploy your own copy on Render Free: `python -m scripts.deploy_render --wait` (creates the Docker web service through the Render API with all environment variables set; `render.yaml` is a fallback Blueprint). The OAuth refresh token from the Playground expires 7 days after consent while the Google app is in Testing — make a new one and update `GOOGLE_OAUTH_REFRESH_TOKEN` in Render's *Environment* tab.
+Rebuild the pre-read demo data (needs `GEMINI_API_KEY`): `python -m scripts.extract_demo`. Deploy your own copy on Render Free: `python -m scripts.deploy_render --wait` (add `--deploy` to redeploy an existing service; it creates the Docker web service through the Render API with all environment variables set; `render.yaml` is a fallback Blueprint). The OAuth refresh token from the Playground expires 7 days after consent while the Google app is in Testing — make a new one and update `GOOGLE_OAUTH_REFRESH_TOKEN` in Render's *Environment* tab.
 
 ```
 app/   main.py (FastAPI) · live_token.py · agent.py (ADK) · tools/ · ingest/ · store/ (SQLite + FTS5) · integrations/ (gmail, calendar, jira) · scorer.py · reminders.py · models.py · limits.py
