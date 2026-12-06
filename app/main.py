@@ -338,7 +338,7 @@ async def api_chat(body: ChatIn, request: Request):
     if state.chat is None:
         from .agent import ChatAgent
 
-        state.chat = ChatAgent(get_ai().models["flash"])
+        state.chat = ChatAgent(get_ai().model_for("flash"), get_ai())
     owner = is_owner(request)
     key = "owner" if owner else request.state.sid
     with ctx_for(request, text):

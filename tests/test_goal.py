@@ -389,6 +389,7 @@ def test_21_reminders_once_per_task_per_day_and_silent_followup(client):
     from app.state import state
 
     assert settings.reminder_interval_seconds == 900
+    client.get("/api/state")
     st = state.sandbox(next(iter(state.sandboxes)))
     now = thursday_9am(dt.date.fromisoformat(st.get_setting("anchor")))
     first = run_pass(st, now, "sandbox", "s")
@@ -473,7 +474,7 @@ def test_24_rate_limit_middleware(client, monkeypatch):
 
 def test_24_free_plan_only():
     y = (ROOT / "render.yaml").read_text()
-    assert "plan: free" in y and "region: singapore" in y
+    assert "plan: free" in y and "region: virginia" in y
     d = (ROOT / "scripts/deploy_render.py").read_text()
     assert '"plan": "free"' in d and "billing" not in d.lower()
 

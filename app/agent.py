@@ -72,15 +72,46 @@ def build_agent(model: str):
 
 
 class ChatAgent:
-    def __init__(self, model: str) -> None:
-        from google.adk.runners import Runner
+    """Typed chat through the ADK agent. Fails over to the next free-tier model when one is exhausted."""
+
+    def __init__(self, model: str, ai=None) -> None:
         from google.adk.sessions import InMemorySessionService
 
-        self.agent = build_agent(model)
+        self.ai = ai
         self.sessions = InMemorySessionService()
+        self._build(model)
+
+    def _build(self, model: str) -> None:
+        from google.adk.runners import Runner
+
+        self.model = model
+        self.agent = build_agent(model)
         self.runner = Runner(app_name="vaada", agent=self.agent, session_service=self.sessions)
 
     async def ask(self, session_key: str, text: str) -> dict:
+        last = None
+        for _ in range(3):
+            if self.ai is not None:
+                try:
+                    want = self.ai.model_for("flash")
+                except Exception:  # noqa: BLE001
+                    break
+                if want != self.model:
+                    self._build(want)
+            try:
+                return await self._ask(session_key, text)
+            except Exception as e:  # noqa: BLE001
+                s = str(e)
+                if self.ai is None or not any(k in s for k in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "NOT_FOUND", "DEADLINE")):
+                    raise
+                last = e
+                daily = "PerDay" in s or "per day" in s.lower()
+                self.ai.mark_exhausted(self.model, 6 * 3600 if daily else 120)
+        from .gemini import QuotaBusy
+
+        raise QuotaBusy() from last
+
+    async def _ask(self, session_key: str, text: str) -> dict:
         from google.genai import types
 
         s = await self.sessions.get_session(app_name="vaada", user_id=session_key, session_id=session_key)
@@ -94,7 +125,7 @@ class ChatAgent:
                 tools_used.append(fc.name)
             if ev.is_final_response() and ev.content and ev.content.parts:
                 answer = "".join(p.text or "" for p in ev.content.parts if not getattr(p, "thought", False)).strip()
-        return {"answer": answer, "tools": tools_used}
+        return {"answer": answer, "tools": tools_used, "model": self.model}
 
     async def forget(self, session_key: str) -> None:
         try:

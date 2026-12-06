@@ -25,6 +25,17 @@ def _is_quota(e: Exception) -> bool:
     return code == 429 or "RESOURCE_EXHAUSTED" in s or "429" in s[:40]
 
 
+def _is_daily(e: Exception) -> bool:
+    s = str(e)
+    return "PerDay" in s or "per day" in s.lower()
+
+
+def _is_unavailable(e: Exception) -> bool:
+    s = str(e)
+    code = getattr(e, "code", None) or getattr(e, "status_code", None)
+    return code == 404 or "NOT_FOUND" in s or "no longer available" in s or "timed out" in s.lower() or "Timeout" in type(e).__name__
+
+
 def _is_transient(e: Exception) -> bool:
     code = getattr(e, "code", None) or getattr(e, "status_code", None)
     return code in (500, 502, 503, 504) or "UNAVAILABLE" in str(e) or "overloaded" in str(e).lower()
@@ -33,21 +44,61 @@ def _is_transient(e: Exception) -> bool:
 class GeminiAI:
     """Real Gemini calls. Tests swap this for a fake with the same methods."""
 
-    def __init__(self, api_key: str | None = None, retries: int = 4) -> None:
+    def __init__(self, api_key: str | None = None, retries: int = 2) -> None:
         from google import genai
 
         self.genai = genai
         self.client = genai.Client(api_key=api_key or settings.gemini_api_key)
         self.retries = retries
         self._models: dict[str, str] | None = None
+        self.exhausted: dict[str, float] = {}
+        self.available: set[str] = set()
 
     @property
     def models(self) -> dict[str, str]:
         if self._models is None:
             from .models import select_models
 
-            self._models = select_models(self.client)
+            self._models = select_models(self.client, sink=self.available)
         return self._models
+
+    def mark_exhausted(self, model: str, seconds: float = 6 * 3600) -> None:
+        log.warning("model %s unavailable for now; failing over", model)
+        self.exhausted[model] = time.time() + seconds
+
+    def chain(self, role: str) -> list[str]:
+        from .models import chain
+
+        now = time.time()
+        models = chain(role, self.models[role], self.available or None) if role in ("flash", "lite") else [self.models[role]]
+        live = [m for m in models if self.exhausted.get(m, 0) < now]
+        return live
+
+    def model_for(self, role: str) -> str:
+        c = self.chain(role)
+        if not c:
+            raise QuotaBusy()
+        return c[0]
+
+    def _gen(self, role: str, **kw):
+        """generate_content with fail-over across the role's model chain."""
+        last: Exception | None = None
+        for model in self.chain(role):
+            try:
+                return self._call(self.client.models.generate_content, model=model, **kw)
+            except QuotaBusy as e:
+                last = e
+                if _is_daily(e.__cause__ or e):
+                    self.mark_exhausted(model)
+                else:
+                    self.mark_exhausted(model, 90)
+            except Exception as e:  # noqa: BLE001
+                if _is_unavailable(e) or _is_transient(e):
+                    last = e
+                    self.mark_exhausted(model, 600)
+                    continue
+                raise
+        raise QuotaBusy() from last
 
     def _call(self, fn, *a, **kw):
         delay = 2.0
@@ -55,6 +106,8 @@ class GeminiAI:
             try:
                 return fn(*a, **kw)
             except Exception as e:  # noqa: BLE001
+                if _is_quota(e) and _is_daily(e):
+                    raise QuotaBusy() from e
                 if attempt < self.retries and (_is_quota(e) or _is_transient(e)):
                     log.warning("Gemini busy (%s); retry in %.0fs", type(e).__name__, delay)
                     time.sleep(delay)
@@ -72,8 +125,9 @@ class GeminiAI:
             response_schema=schema,
             system_instruction=system,
             temperature=0.1,
+            http_options=types.HttpOptions(timeout=30000),
         )
-        resp = self._call(self.client.models.generate_content, model=self.models[model], contents=prompt, config=cfg)
+        resp = self._gen(model, contents=prompt, config=cfg)
         if getattr(resp, "parsed", None) is not None:
             return resp.parsed
         return json.loads(resp.text)
@@ -82,7 +136,7 @@ class GeminiAI:
         from google.genai import types
 
         cfg = types.GenerateContentConfig(system_instruction=system, temperature=0.4)
-        resp = self._call(self.client.models.generate_content, model=self.models[model], contents=prompt, config=cfg)
+        resp = self._gen(model, contents=prompt, config=cfg)
         return (resp.text or "").strip()
 
     def embed(self, texts: list[str], task: str = "RETRIEVAL_DOCUMENT") -> np.ndarray:

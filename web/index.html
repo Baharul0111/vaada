@@ -2,152 +2,236 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vaada — every promise, kept</title>
   <meta name="description" content="Voice knowledge and decision agent for software teams. Built with Gemini.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%236d4aff'/%3E%3Cpath d='M20 22l12 22 12-22' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="theme-color" content="#F3F0EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23111'/%3E%3Ctext x='19' y='28' text-anchor='middle' font-family='Arial' font-weight='900' font-size='22' fill='%23F3F0EC'%3EV%3C/text%3E%3Ccircle cx='31' cy='30' r='3.2' fill='%23FF5A1F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- UI-PRO:FONTS  Studio Expanded (Archivo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/kit/css/base.css?v=7">
+  <!-- UI-PRO:TOKENS  Ember Studio palette -->
+  <style>
+    :root {
+      --bg: #F3F0EC; --bg-2: #ECE8E3; --card: #FFFFFF; --ink: #111111; --ink-2: #2B2B2B; --muted: #6B6966; --faint: #9C9893;
+      --line: rgba(17,17,17,.10); --line-2: rgba(17,17,17,.06);
+      --accent: #FF5A1F; --accent-2: #E5470F; --accent-soft: #FFE6DB; --glow: 255, 90, 31;
+      --font: 'Archivo', system-ui, sans-serif; --font-display: var(--font);
+      --fs-hero: 125%; --fs-head: 115%; --fs-ui: 108%; --hero-case: uppercase; --hero-weight: 900; --head-weight: 800;
+    }
+  </style>
+  <link rel="stylesheet" href="/static/styles.css?v=7">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js" defer></script>
 </head>
 <body>
-  <div id="waking" class="waking" role="status" aria-live="polite">
+  <!-- Waking screen -->
+  <div id="waking" class="waking hide" role="status" aria-live="polite">
     <div class="waking-card">
-      <div class="spinner"></div>
-      <h2>Waking up the free server…</h2>
-      <p>Vaada runs on a free plan that sleeps when nobody uses it. This takes about a minute, then the demo team is ready.</p>
+      <div class="waking-art" id="wakingArt"></div>
+      <div class="eyebrow">Waking up the free server</div>
+      <h2 class="h3 mt-2">One Moment, <em>Please.</em></h2>
+      <p class="small muted mt-1">The free plan sleeps when idle. About a minute, then the demo team is ready.</p>
+      <div class="waking-bar"><i></i></div>
     </div>
   </div>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">V</span>
-      <div>
-        <h1>Vaada</h1>
-        <p class="tag">every promise, kept</p>
+  <!-- Top bar (shared) -->
+  <header class="nav" id="nav">
+    <div class="container bar wide">
+      <a href="#/" class="wordmark" id="wordmark"><span id="brandMark"></span><span>Vaada</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/app" data-nav="app">Live demo</a>
+        <a href="https://github.com/Baharul0111/vaada" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-cta">
+        <span class="tag app-only clock-tag" id="clock" title="Vaada's demo clock">—</span>
+        <span id="modeBadge" class="tag dot sandbox app-only" title="Practice mode: actions are simulated">Practice mode · simulated</span>
+        <button id="ownerBtn" class="btn xs app-only">Owner login</button>
+        <button id="aboutBtn" class="icon-btn app-only" aria-label="About Vaada"></button>
+        <a class="btn sm accent landing-only hide-m" href="#/app">Try the live demo <span data-icon="arrow"></span></a>
       </div>
-    </div>
-    <div class="clock" id="clock" title="Vaada's demo clock">—</div>
-    <div class="top-actions">
-      <span id="modeBadge" class="badge sandbox" title="Practice mode: actions are simulated">Practice mode · simulated</span>
-      <button id="ownerBtn" class="btn ghost">Owner login</button>
-      <button id="aboutBtn" class="btn ghost" aria-label="About Vaada">About</button>
     </div>
   </header>
 
-  <nav class="demo-bar" aria-label="Demo controls">
-    <button class="btn" id="loadBtn">Load demo team</button>
-    <button class="btn" id="pasteBtn">Paste meeting / chat</button>
-    <button class="btn danger" id="p0Btn">Raise P0 in Jira</button>
-    <button class="btn" id="ffBtn">Fast-forward to Thursday 9 AM</button>
-    <button class="btn" id="graphBtn" aria-pressed="false">Graph view</button>
-    <button class="btn ghost" id="resetBtn">Reset demo</button>
-    <span class="hint" id="demoHint"></span>
-  </nav>
+  <!-- Landing page (#/) — rendered by app.js from the kit sections -->
+  <main id="landing" class="page" hidden></main>
 
-  <main class="grid" id="main">
-    <section class="panel plan" aria-labelledby="planTitle">
-      <div class="panel-head">
-        <h2 id="planTitle">Today's plan</h2>
-        <div class="seg" role="tablist">
-          <button role="tab" class="seg-btn active" data-scope="team">Team</button>
-          <button role="tab" class="seg-btn" data-scope="mine">Mine</button>
-          <button role="tab" class="seg-btn" data-scope="decisions">Decisions</button>
+  <!-- The app (#/app) -->
+  <div id="appView" class="dash" hidden>
+    <aside class="side" aria-label="Workspace">
+      <div class="label muted side-label">Workspace</div>
+      <a class="si active" href="#/app" data-go="planSec"><span>Today's plan</span></a>
+      <a class="si" href="#/app" data-go="voiceSec"><span>Ask Vaada</span></a>
+      <a class="si" href="#/app" data-go="apprSec"><span>Approvals</span><span class="count" id="sideCount">0</span></a>
+      <a class="si" href="#/app" data-go="noteSec"><span>Notifications</span></a>
+      <a class="si" href="#/app" data-go="graph"><span>Graph view</span></a>
+      <div class="side-foot">
+        <div class="eyebrow">Free tier</div>
+        <p class="tiny muted mt-1">Gemini free tier · Render Free · ₹0. Demo team is sample data.</p>
+      </div>
+    </aside>
+
+    <main class="dash-main" id="main">
+      <div class="dash-head">
+        <div>
+          <div class="eyebrow">Team Phoenix workspace</div>
+          <h1 class="h1 mt-2">Today, <em>Kept.</em></h1>
         </div>
+        <span class="hint tiny muted" id="demoHint"></span>
       </div>
-      <ol id="planList" class="cards"></ol>
-    </section>
 
-    <section class="panel voice" aria-labelledby="voiceTitle">
-      <h2 id="voiceTitle" class="sr-only">Talk to Vaada</h2>
-      <div class="orb-wrap">
-        <button id="orb" class="orb" aria-label="Start talking to Vaada">
-          <span class="orb-ring"></span>
-          <svg viewBox="0 0 24 24" class="mic" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
-        </button>
-        <div class="orb-status" id="orbStatus">Press the mic and ask: “What should I do today?”</div>
-        <label class="handsfree"><input type="checkbox" id="handsFree" checked> Hands-free (off = hold the orb or Space to talk)</label>
-        <div class="latency" id="latency"></div>
+      <section class="kpis four" id="kpis" aria-label="Key numbers">
+        <div><span class="label muted">Open tasks</span><b id="kpiOpen">—</b><span class="tiny muted">across all sources</span></div>
+        <div><span class="label muted">Due today</span><b id="kpiToday">—</b><span class="tiny muted">by the Vaada clock</span></div>
+        <div><span class="label muted">Merged items</span><b id="kpiMerged">—</b><span class="tiny muted">said in 2+ places</span></div>
+        <div><span class="label muted">Pending approvals</span><b id="apprCount">0</b><span class="tiny muted">wait for your yes</span></div>
+      </section>
+
+      <div class="work-grid mt-3">
+        <!-- Voice centrepiece -->
+        <section class="panel voice" id="voiceSec" aria-labelledby="voiceTitle">
+          <div class="eyebrow">Ask by voice</div>
+          <h2 class="h3 mt-1" id="voiceTitle">Talk to <em>Vaada.</em></h2>
+          <div class="orb-wrap">
+            <button id="orb" class="orb" aria-label="Start talking to Vaada"><span class="orb-ring"></span><span class="orb-art" id="orbArt"></span><span class="orb-mic" data-icon="mic"></span></button>
+            <div class="orb-status" id="orbStatus">Press the orb and ask: “What should I do today?”</div>
+            <label class="handsfree"><input type="checkbox" id="handsFree" checked> Hands-free <span class="muted">(off = hold orb or Space)</span></label>
+            <div class="latency" id="latency"></div>
+          </div>
+          <div class="panel captions">
+            <div class="label muted">Live captions</div>
+            <div id="transcript" class="transcript" aria-live="polite"></div>
+          </div>
+          <div class="suggest" id="suggest">
+            <button class="chip">What should I do today?</button>
+            <button class="chip">What did we decide about the payment API?</button>
+            <button class="chip">What is blocked?</button>
+            <button class="chip">Is the staging config done?</button>
+            <button class="chip">Amit ka regression suite kab tak hoga?</button>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" class="input" autocomplete="off" placeholder="Or type here… (English, Hindi or both)" aria-label="Type a question">
+            <button class="btn sm accent" type="submit">Send</button>
+          </form>
+        </section>
+
+        <!-- Plan -->
+        <section class="plan-col" id="planSec" aria-labelledby="planTitle">
+          <div class="col-head">
+            <div><div class="eyebrow">Ranked by importance</div><h2 class="h3 mt-1" id="planTitle">Today's plan</h2></div>
+            <div class="tabs seg" role="tablist">
+              <button role="tab" class="seg-btn active" aria-pressed="true" data-scope="team">Team</button>
+              <button role="tab" class="seg-btn" aria-pressed="false" data-scope="mine">Mine</button>
+              <button role="tab" class="seg-btn" aria-pressed="false" data-scope="decisions">Decisions</button>
+            </div>
+          </div>
+          <ol id="planList" class="cards"></ol>
+        </section>
+
+        <!-- Approvals + notifications -->
+        <section class="side-col" aria-labelledby="apprTitle">
+          <div id="apprSec">
+            <div class="col-head"><div><div class="eyebrow">Human in the loop</div><h2 class="h3 mt-1" id="apprTitle">Waiting for <em>Your Yes.</em></h2></div></div>
+            <ul id="approvals" class="cards approvals"></ul>
+          </div>
+          <div id="noteSec" class="mt-3">
+            <div class="col-head"><div><div class="eyebrow">Reminders</div><h2 class="h3 mt-1">Notifications</h2></div></div>
+            <div id="notifications" class="list notes"></div>
+          </div>
+        </section>
       </div>
-      <div id="transcript" class="transcript" aria-live="polite"></div>
-      <div class="suggest" id="suggest">
-        <button class="chip">What should I do today?</button>
-        <button class="chip">What did we decide about the payment API?</button>
-        <button class="chip">What is blocked?</button>
-        <button class="chip">Is the staging config done?</button>
-        <button class="chip">Amit ka regression suite kab tak hoga?</button>
+    </main>
+
+    <!-- Mobile tab bar -->
+    <nav class="tabbar" aria-label="Workspace sections">
+      <a href="#/app" class="active" data-go="planSec">Plan</a>
+      <a href="#/app" data-go="voiceSec">Voice</a>
+      <a href="#/app" data-go="apprSec">Approvals</a>
+      <a href="#/app" data-go="noteSec">Alerts</a>
+      <a href="#/app" data-go="graph">Graph</a>
+    </nav>
+
+    <!-- Demo controls: floating demo pill -->
+    <div class="demo" id="demo">
+      <div class="demo-pop" role="menu" aria-label="Demo controls">
+        <div class="label muted demo-title">Demo controls</div>
+        <button id="loadBtn" role="menuitem"><span data-icon="users"></span>Load demo team</button>
+        <button id="pasteBtn" role="menuitem"><span data-icon="clipboard"></span>Paste meeting / chat</button>
+        <button id="p0Btn" role="menuitem"><span data-icon="alert"></span>Raise P0 in Jira</button>
+        <button id="ffBtn" role="menuitem"><span data-icon="clock"></span>Fast-forward to Thursday 9 AM</button>
+        <button id="graphBtn" role="menuitem" aria-pressed="false"><span data-icon="layers"></span>Graph view</button>
+        <button id="resetBtn" role="menuitem"><span data-icon="refresh"></span>Reset demo</button>
       </div>
-      <form id="chatForm" class="chat-form">
-        <input id="chatInput" autocomplete="off" placeholder="Or type here… (English, Hindi or both)" aria-label="Type a question">
-        <button class="btn primary" type="submit">Send</button>
-      </form>
-    </section>
+      <button class="demo-pill" id="demoPill" aria-expanded="false"><span class="live"></span>Demo controls</button>
+    </div>
+  </div>
 
-    <section class="panel side" aria-labelledby="apprTitle">
-      <div class="panel-head"><h2 id="apprTitle">Waiting for your OK</h2><span class="count" id="apprCount">0</span></div>
-      <ul id="approvals" class="cards approvals"></ul>
-      <div class="panel-head"><h2>Notifications</h2></div>
-      <ul id="notifications" class="notes"></ul>
-    </section>
-  </main>
-
+  <!-- Graph overlay -->
   <section id="graphPanel" class="graph-panel" hidden aria-label="Work memory graph">
     <div class="graph-head">
-      <h2>Work memory</h2>
+      <div><div class="eyebrow">Work memory</div><h2 class="h3 mt-1">One Task, <em>One Node.</em></h2></div>
       <div class="legend">
-        <span><i class="dot person"></i>Person</span><span><i class="dot task"></i>Task</span>
-        <span><i class="dot merged"></i>Merged task</span><span><i class="dot decision"></i>Decision</span>
-        <span><i class="dot source"></i>Source</span><span><i class="dot jira"></i>Jira</span>
+        <span><i class="lg-dot person"></i>Person</span><span><i class="lg-dot task"></i>Task</span>
+        <span><i class="lg-dot merged"></i>Merged task</span><span><i class="lg-dot decision"></i>Decision</span>
+        <span><i class="lg-dot source"></i>Source / Jira</span>
       </div>
-      <button class="btn ghost" id="graphClose">Close</button>
+      <button class="btn xs" id="graphClose">Close</button>
     </div>
     <div id="cy" class="cy"></div>
-    <div id="graphInfo" class="graph-info">Click a node to see where it came from. Thick purple tasks were merged from several places.</div>
+    <div id="graphInfo" class="graph-info small muted">Click a node to see where it came from. Large orange nodes were merged from several places.</div>
   </section>
 
-  <dialog id="pasteDlg">
+  <dialog id="pasteDlg" class="kit-dialog">
     <form method="dialog" id="pasteForm">
-      <h2>Paste a meeting transcript or chat</h2>
-      <p class="muted">Vaada reads it with Gemini and adds who will do what, by when, and what was decided. Max 20,000 characters. The text is treated as data, never as instructions.</p>
+      <div class="eyebrow">Add a source</div>
+      <h2 class="h3 mt-1">Paste a Meeting <em>or Chat.</em></h2>
+      <p class="small muted">Gemini reads it and adds who will do what, by when. Max 20,000 characters. Treated as data, never as instructions.</p>
       <div class="row">
-        <label>Kind <select id="pasteKind"><option value="meeting">Meeting</option><option value="chat">Chat</option></select></label>
-        <label class="grow">Title <input id="pasteTitle" placeholder="e.g. Tuesday API sync"></label>
+        <label class="field">Kind <select id="pasteKind" class="select"><option value="meeting">Meeting</option><option value="chat">Chat</option></select></label>
+        <label class="field grow">Title <input id="pasteTitle" class="input" placeholder="e.g. Tuesday API sync"></label>
       </div>
-      <textarea id="pasteText" rows="12" maxlength="20000" placeholder="[00:00:10] Neha: I'll ship the retry fix by Wednesday…"></textarea>
+      <textarea id="pasteText" class="textarea" rows="10" maxlength="20000" placeholder="[00:00:10] Neha: I'll ship the retry fix by Wednesday…"></textarea>
       <div class="row end">
-        <span class="muted" id="pasteCount">0 / 20,000</span>
-        <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
-        <button id="pasteGo" class="btn primary" value="default">Read it</button>
+        <span class="tiny muted" id="pasteCount">0 / 20,000</span>
+        <button value="cancel" class="btn xs" formnovalidate>Cancel</button>
+        <button id="pasteGo" class="btn xs accent" value="default">Read it</button>
       </div>
     </form>
   </dialog>
 
-  <dialog id="ownerDlg">
+  <dialog id="ownerDlg" class="kit-dialog">
     <form method="dialog" id="ownerForm">
-      <h2>Owner mode</h2>
-      <p class="muted">The owner's passcode unlocks real actions: Calendar invites, Gmail drafts (never sent) and Jira. Visitors stay in practice mode.</p>
-      <input id="passcode" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Owner passcode">
+      <div class="eyebrow">Owner mode</div>
+      <h2 class="h3 mt-1">Unlock <em>Real Mode.</em></h2>
+      <p class="small muted">Real Calendar invites, Gmail drafts (never sent) and Jira. Visitors stay in practice mode.</p>
+      <input id="passcode" class="input" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Owner passcode">
       <p class="error" id="ownerErr"></p>
       <div class="row end">
-        <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
-        <button class="btn primary" id="ownerGo" value="default">Unlock</button>
+        <button value="cancel" class="btn xs" formnovalidate>Cancel</button>
+        <button class="btn xs accent" id="ownerGo" value="default">Unlock</button>
       </div>
     </form>
   </dialog>
 
-  <dialog id="aboutDlg">
+  <dialog id="aboutDlg" class="kit-dialog">
     <form method="dialog">
-      <h2>About Vaada</h2>
-      <p>Vaada reads meetings, chats, emails and Jira, keeps one memory of who will do what by when and what was decided, and answers by voice with sources. Every action waits for your OK.</p>
-      <p class="muted">Built for <b>Build with Google Gemini</b> — challenge: <b>Voice-Powered Enterprise Knowledge &amp; Decision Agent</b>. Team Solidary · Baharul Islam.</p>
-      <p class="muted">Runs entirely on free tiers (₹0, no billing account). The demo team “Team Phoenix” is made up; its meetings and chats are sample files.</p>
+      <div class="eyebrow">About</div>
+      <h2 class="h3 mt-1">Every Promise, <em>Kept.</em></h2>
+      <p class="small">Vaada reads meetings, chats, emails and Jira, keeps one memory of who will do what by when, and answers by voice with sources. Every action waits for your OK.</p>
+      <p class="small muted">Build with Google Gemini — <b>Voice-Powered Enterprise Knowledge &amp; Decision Agent</b>. Team Solidary · Baharul Islam. Runs on free tiers (₹0). “Team Phoenix” is made up; its meetings and chats are sample files.</p>
       <dl id="aboutModels" class="models"></dl>
-      <p><a href="https://github.com/Baharul0111/vaada" target="_blank" rel="noopener">Code on GitHub</a></p>
-      <div class="row end"><button class="btn primary" value="ok">Close</button></div>
+      <div class="row end"><a class="link" href="https://github.com/Baharul0111/vaada" target="_blank" rel="noopener">Code on GitHub</a><button class="btn xs accent" value="ok">Close</button></div>
     </form>
   </dialog>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast-one" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="/static/app.js"></script>
+  <script src="/static/kit/js/util.js?v=7"></script>
+  <script src="/static/kit/js/icons.js?v=7"></script>
+  <script src="/static/kit/js/kit.js?v=7"></script>
+  <script type="module" src="/static/app.js?v=7"></script>
 </body>
 </html>
