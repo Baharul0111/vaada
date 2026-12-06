@@ -19,6 +19,7 @@ from dotenv import dotenv_values  # noqa: E402
 API = "https://api.render.com/v1"
 REPO = "https://github.com/Baharul0111/vaada"
 NAME = "vaada"
+REGION = os.environ.get("RENDER_REGION", "virginia")
 ENV_KEYS = ["GEMINI_API_KEY", "OWNER_GOOGLE_EMAIL", "GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET",
             "GOOGLE_OAUTH_REFRESH_TOKEN", "JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "JIRA_PROJECT_KEY",
             "OWNER_PASSCODE", "DEMO_ATTENDEE_EMAILS"]
@@ -41,7 +42,7 @@ def main() -> None:
         env_vars.append({"key": "SESSION_SECRET", "value": secrets.token_hex(32)})
         body = {
             "type": "web_service", "name": NAME, "ownerId": owner, "repo": REPO, "branch": "main", "autoDeploy": "yes",
-            "serviceDetails": {"runtime": "docker", "plan": "free", "region": "singapore", "healthCheckPath": "/healthz",
+            "serviceDetails": {"runtime": "docker", "plan": "free", "region": REGION, "healthCheckPath": "/healthz",
                                "envSpecificDetails": {"dockerfilePath": "./Dockerfile", "dockerContext": "."}},
             "envVars": env_vars,
         }
@@ -62,6 +63,12 @@ def main() -> None:
             requests.post(f"{API}/services/{svc['id']}/deploys", headers=h, json={}, timeout=60)
     url = svc["serviceDetails"].get("url")
     print("url:", url)
+    if "--suspend-other" in sys.argv:
+        for s in requests.get(f"{API}/services?limit=50", headers=h, timeout=30).json():
+            o = s["service"]
+            if o["repo"] == REPO and o["id"] != svc["id"] and o.get("suspended") != "suspended":
+                requests.post(f"{API}/services/{o['id']}/suspend", headers=h, timeout=30)
+                print("suspended old service", o["id"], o["serviceDetails"].get("region"))
     if "--wait" in sys.argv:
         for _ in range(120):
             d = requests.get(f"{API}/services/{svc['id']}/deploys?limit=1", headers=h, timeout=30).json()

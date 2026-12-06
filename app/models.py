@@ -27,7 +27,7 @@ def choose(available: set[str]) -> dict[str, str]:
         if OVERRIDES.get(role):
             chosen[role] = OVERRIDES[role]
             continue
-        pick = next((m for m in prefs if m in available), prefs[-1] if not available else None)
+        pick = next((m for m in prefs if m in available), None)
         chosen[role] = pick or prefs[0]
     return chosen
 
