@@ -1,0 +1,13 @@
+Meeting: Checkout design review — Team Phoenix
+Date: Friday 4 December 2026, 16:00 IST
+Participants: Priya Nair, Baharul Islam, Ravi Kumar
+
+[00:00:08] Priya: I've got two options for the new checkout. Option A is the three-step wizard, option B is a single page.
+[00:01:20] Ravi: Users drop off on step two today. Single page looks cleaner.
+[00:01:52] Baharul: Let's go with the single-page checkout. Decision made, we won't do the wizard.
+[00:02:10] Priya: Okay, single page it is. I'll finish the final checkout mockups by Wednesday, it's already on Jira as VD-6.
+[00:02:45] Baharul: And I'll give final approval on the checkout designs once they're ready, by Thursday.
+[00:03:15] Priya: The edge cases for saved cards still need discussion though. Let's sync on Thursday to sign off the checkout designs, just the three of us.
+[00:03:30] Ravi: Thursday works. Baharul, can you set it up?
+[00:03:38] Baharul: Sure, half an hour on Thursday.
+[00:04:00] Priya: Great, thanks.

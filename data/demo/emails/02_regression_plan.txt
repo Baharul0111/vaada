@@ -1,0 +1,11 @@
+From: Amit Verma <amit@phoenix.example>
+To: Team Phoenix <team@phoenix.example>
+Date: Mon, 7 Dec 2026 09:05 +0530
+Subject: Payment regression suite plan
+
+Hi team,
+
+Plan for this week: I will write the payment regression test suite as soon as Neha's retry fix is merged. Target is Wednesday 9 December. I'll share results with Ravi before the go/no-go.
+
+Regards,
+Amit

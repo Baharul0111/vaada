@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.claude/
+test-results/
+playwright-report/
+eval/*.local.json
+# planning notes kept locally
+/goal.md
+/setup.md
+/submission.md
+/architecture.md
+/architecture-cloud.md

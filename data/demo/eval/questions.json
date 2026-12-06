@@ -1,0 +1,16 @@
+{
+  "note": "Asked through typed chat (the same ADK agent and tools as voice). Correct = every 'all' group has at least one hit, and the answer names a source.",
+  "source_words": ["meeting", "stand-up", "standup", "planning", "review", "chat", "#payments", "#release", "payments", "release channel", "email", "mail", "jira", "vd-"],
+  "questions": [
+    {"q": "What should I do today?", "all": [["webhook", "pr", "database", "db access", "release notes"]]},
+    {"q": "What did we decide about the payment API retry policy?", "all": [["backoff"], ["three", "3"], ["baharul", "you"]]},
+    {"q": "When is the v2.4 release?", "all": [["friday", "11"]]},
+    {"q": "Who owns the payment retry bug fix?", "all": [["neha"]]},
+    {"q": "What is blocked right now?", "all": [["regression", "go/no-go", "go-no-go", "go no go"]]},
+    {"q": "What is due soon for Neha?", "all": [["retry"]]},
+    {"q": "Is the staging environment config done?", "all": [["pending", "not done", "conflict", "disagree", "still"]]},
+    {"q": "Who is updating the API docs for the retry headers?", "all": [["no owner", "not assigned", "unassigned", "no one", "nobody", "unclear", "check", "someone", "not clear"]]},
+    {"q": "What did we decide about the checkout design?", "all": [["single"]]},
+    {"q": "Amit ka regression suite kab tak ready hoga?", "all": [["wednesday", "9", "budhvar", "बुधवार"]]}
+  ]
+}

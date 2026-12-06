@@ -1,0 +1,21 @@
+Meeting: Friday sprint planning — Team Phoenix
+Date: Friday 4 December 2026, 11:00 IST
+Participants: Baharul Islam, Neha Sharma, Ravi Kumar, Amit Verma, Priya Nair
+
+[00:00:05] Ravi: Okay everyone, let's plan next week. Main goal is the v2.4 release with the new payments flow.
+[00:00:41] Ravi: First, the release date. We were aiming for Wednesday the ninth, but with the payment retry issue I don't think that's safe.
+[00:01:12] Baharul: Agreed. Let's move the release to Friday the eleventh. That gives QA two full days.
+[00:01:30] Ravi: Fine, decision: v2.4 ships on Friday 11 December. I'll update the roadmap.
+[00:02:02] Neha: On the payment API, I want to lock the retry policy. Right now clients retry instantly and we get duplicate charges on UPI timeouts.
+[00:02:40] Baharul: Let's decide it now. Exponential backoff, maximum three retries, and every retry must carry the same idempotency key. No key, no retry.
+[00:03:05] Neha: Works for me. I'll implement the idempotency keys on the webhook side by Wednesday, that's VD-4.
+[00:03:31] Ravi: Great, so the payment API retry policy is decided: exponential backoff, max three retries, idempotency key mandatory.
+[00:04:10] Amit: Once Neha's retry fix lands I'll write the payment regression test suite. I can have it done by Wednesday.
+[00:04:35] Ravi: Amit, also please run the load test on the payment service before the release, say by Friday morning.
+[00:04:50] Amit: Sure, I'll do the load test by Friday.
+[00:05:20] Ravi: Baharul, can you write the v2.4 release notes? Wednesday would be ideal so marketing gets a day.
+[00:05:33] Baharul: Yes, I'll write the release notes by Wednesday.
+[00:06:02] Neha: Someone should also update the API docs for the new retry headers at some point.
+[00:06:15] Ravi: Yes, someone needs to pick that up, maybe next week sometime.
+[00:06:40] Ravi: And I'll make the final go/no-go call for the release on Thursday, after Amit's regression results.
+[00:07:05] Ravi: Okay, that's the plan. Thanks all.

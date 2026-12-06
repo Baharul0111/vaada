@@ -1,0 +1,106 @@
+{
+  "anchor": "2026-12-07",
+  "note": "due_offset is days from the demo week's Monday (anchor). Owners are demo people; real Jira only has the owner account, so the demo owner is stored as a label owner-<name>.",
+  "issues": [
+    {
+      "key": "VD-1",
+      "summary": "Fix payment retry bug causing duplicate charges on UPI timeouts",
+      "type": "Bug",
+      "priority": "High",
+      "status": "In Progress",
+      "owner": "Neha Sharma",
+      "due_offset": 1,
+      "effort_hours": 6,
+      "description": "Clients retry instantly on UPI timeouts and create duplicate charges. Implement the agreed retry policy.",
+      "blocked_by": []
+    },
+    {
+      "key": "VD-2",
+      "summary": "Write payment regression test suite",
+      "type": "Task",
+      "priority": "High",
+      "status": "To Do",
+      "owner": "Amit Verma",
+      "due_offset": 2,
+      "effort_hours": 6,
+      "description": "Regression suite for the payments flow. Blocked by VD-1.",
+      "blocked_by": [
+        "VD-1"
+      ]
+    },
+    {
+      "key": "VD-3",
+      "summary": "Release go/no-go decision for v2.4",
+      "type": "Task",
+      "priority": "High",
+      "status": "To Do",
+      "owner": "Ravi Kumar",
+      "due_offset": 3,
+      "effort_hours": 2,
+      "description": "Final go/no-go for the v2.4 release after regression results. Blocked by VD-2.",
+      "blocked_by": [
+        "VD-2"
+      ]
+    },
+    {
+      "key": "VD-4",
+      "summary": "Implement idempotency keys on payment webhooks",
+      "type": "Story",
+      "priority": "High",
+      "status": "In Progress",
+      "owner": "Neha Sharma",
+      "due_offset": 2,
+      "effort_hours": 3,
+      "description": "Every retry must carry the same idempotency key.",
+      "blocked_by": []
+    },
+    {
+      "key": "VD-5",
+      "summary": "Update staging environment config",
+      "type": "Task",
+      "priority": "Medium",
+      "status": "Done",
+      "owner": "Amit Verma",
+      "due_offset": 0,
+      "effort_hours": 1,
+      "description": "Point staging at the new payments sandbox.",
+      "blocked_by": []
+    },
+    {
+      "key": "VD-6",
+      "summary": "Final checkout mockups (single-page checkout)",
+      "type": "Task",
+      "priority": "Medium",
+      "status": "In Progress",
+      "owner": "Priya Nair",
+      "due_offset": 2,
+      "effort_hours": 3,
+      "description": "Final mockups for the single-page checkout.",
+      "blocked_by": []
+    },
+    {
+      "key": "VD-7",
+      "summary": "Load test the payment service",
+      "type": "Task",
+      "priority": "Medium",
+      "status": "To Do",
+      "owner": "Amit Verma",
+      "due_offset": 4,
+      "effort_hours": 3,
+      "description": "Load test before the v2.4 release.",
+      "blocked_by": []
+    },
+    {
+      "key": "VD-8",
+      "summary": "Upgrade payment service to Python 3.12",
+      "type": "Task",
+      "priority": "Low",
+      "status": "To Do",
+      "owner": "Neha Sharma",
+      "due_offset": 11,
+      "effort_hours": 2,
+      "description": "Housekeeping upgrade.",
+      "blocked_by": []
+    }
+  ]
+}

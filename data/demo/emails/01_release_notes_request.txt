@@ -1,0 +1,11 @@
+From: Ravi Kumar <ravi@phoenix.example>
+To: Baharul Islam <baharul@phoenix.example>
+Date: Fri, 4 Dec 2026 17:40 +0530
+Subject: v2.4 release notes
+
+Hi Baharul,
+
+As discussed in planning, could you please write the v2.4 release notes by Wednesday 9 December? Marketing needs one day to review before the Friday release.
+
+Thanks,
+Ravi

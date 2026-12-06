@@ -1,0 +1,16 @@
+[project]
+name = "vaada"
+version = "1.0.0"
+description = "Vaada: voice knowledge and decision agent for software teams (Build with Google Gemini)"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Baharul Islam" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "live: calls real Gemini / Google / Jira (needs .env; run with VAADA_LIVE_TESTS=1)",
+  "browser: drives a real Chromium with a fake microphone (needs playwright)",
+  "deployed: checks the public Render link (set VAADA_URL)",
+]
+addopts = "-q"

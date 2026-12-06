@@ -1,0 +1,38 @@
+# Fallback Blueprint (the build creates the service through the Render API: scripts/deploy_render.py).
+services:
+  - type: web
+    name: vaada
+    runtime: docker
+    plan: free
+    region: singapore
+    repo: https://github.com/Baharul0111/vaada
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_REFRESH_TOKEN
+        sync: false
+      - key: JIRA_API_TOKEN
+        sync: false
+      - key: OWNER_PASSCODE
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OWNER_GOOGLE_EMAIL
+        sync: false
+      - key: JIRA_BASE_URL
+        sync: false
+      - key: JIRA_EMAIL
+        sync: false
+      - key: JIRA_PROJECT_KEY
+        value: VD
+      - key: DEMO_ATTENDEE_EMAILS
+        sync: false
+      - key: VAADA_VOICE_ENABLED
+        value: "true"

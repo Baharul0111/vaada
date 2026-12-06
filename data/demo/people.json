@@ -1,0 +1,11 @@
+{
+  "team": "Team Phoenix",
+  "owner": "Baharul Islam",
+  "people": [
+    {"name": "Baharul Islam", "email": "baharul@phoenix.example", "role": "Tech lead (owner)", "aliases": ["Baharul", "me"]},
+    {"name": "Neha Sharma", "email": "neha@phoenix.example", "role": "Backend engineer", "aliases": ["Neha"]},
+    {"name": "Ravi Kumar", "email": "ravi@phoenix.example", "role": "Product manager", "aliases": ["Ravi"]},
+    {"name": "Amit Verma", "email": "amit@phoenix.example", "role": "QA engineer", "aliases": ["Amit"]},
+    {"name": "Priya Nair", "email": "priya@phoenix.example", "role": "Designer", "aliases": ["Priya"]}
+  ]
+}

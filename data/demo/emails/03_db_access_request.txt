@@ -1,0 +1,11 @@
+From: Neha Sharma <neha@phoenix.example>
+To: Baharul Islam <baharul@phoenix.example>
+Date: Mon, 7 Dec 2026 08:45 +0530
+Subject: Prod DB read access for the retry investigation
+
+Hi Baharul,
+
+Could you approve my production database read-only access request by Tuesday? I need it to confirm the duplicate charges are fixed after the retry change.
+
+Thanks,
+Neha

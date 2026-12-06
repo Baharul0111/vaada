@@ -1,0 +1,13 @@
+Meeting: Monday stand-up — Team Phoenix
+Date: Monday 7 December 2026, 10:00 IST
+Participants: Baharul Islam, Neha Sharma, Ravi Kumar, Amit Verma, Priya Nair
+
+[00:00:04] Ravi: Morning all, quick round please.
+[00:00:15] Neha: Payment retry bug pe kaam chal raha hai. Haan, retry wala fix main kal tak kar dungi, pakka — VD-1 pe update daal dungi.
+[00:00:42] Neha: After that I'm on the webhook idempotency keys, still targeting Wednesday.
+[00:01:05] Amit: I'm blocked on the regression suite until Neha's fix is in. Also, the staging environment config is still pending, I couldn't finish it on Friday.
+[00:01:31] Ravi: Amit, isn't the staging config marked done in Jira?
+[00:01:40] Amit: I closed the ticket too early, it's still pending. I'll finish it today.
+[00:02:02] Priya: Checkout mockups are on track for Wednesday. I'll also share the onboarding flow mockups with the team by Friday.
+[00:02:30] Baharul: I'm writing the release notes and I'll review Neha's webhook PR tomorrow.
+[00:02:51] Ravi: Good. Remember the release is Friday the eleventh. Thanks everyone.

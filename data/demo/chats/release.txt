@@ -1,0 +1,8 @@
+Chat space: #release — Team Phoenix
+Channel kind: Google Chat-style thread
+
+[2026-12-07 11:05] Ravi: Confirming for everyone: v2.4 release is on Friday 11 December, as we decided in sprint planning.
+[2026-12-07 11:09] Amit: The go/no-go depends on my regression suite, which depends on Neha's retry fix. So the chain is retry fix -> regression -> go/no-go.
+[2026-12-07 11:12] Ravi: Right. I'll do the go/no-go on Thursday.
+[2026-12-07 11:20] Ravi: @Baharul don't forget the release notes, Wednesday please.
+[2026-12-07 11:22] Baharul: On it, release notes by Wednesday.

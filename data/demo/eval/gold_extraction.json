@@ -1,0 +1,47 @@
+{
+  "note": "20 hand-checked required items. A prediction matches a gold item when it comes from the same source, has the same kind and owner (null = no owner), and its title/quote contains one of the keywords. Optional items are true restatements: matching them is not a false positive, missing them is not a miss.",
+  "items": [
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "decision", "owner": null, "keywords": ["release", "11"], "due": null},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "decision", "owner": null, "keywords": ["retry", "backoff", "idempotency"], "due": null},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Neha", "keywords": ["idempotency", "webhook"], "due": "2026-12-09"},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Amit", "keywords": ["regression"], "due": "2026-12-09"},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Amit", "keywords": ["load test", "load-test"], "due": "2026-12-11"},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Baharul", "keywords": ["release notes"], "due": "2026-12-09"},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": null, "keywords": ["api doc", "docs"], "due": null, "needs_check": true},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Ravi", "keywords": ["go/no-go", "go-no-go", "go no go", "go/no go"], "due": "2026-12-10"},
+    {"source": "meetings/2026-12-04_design_review.txt", "kind": "decision", "owner": null, "keywords": ["single-page", "single page"], "due": null},
+    {"source": "meetings/2026-12-04_design_review.txt", "kind": "task", "owner": "Priya", "keywords": ["checkout"], "due": "2026-12-09"},
+    {"source": "meetings/2026-12-04_design_review.txt", "kind": "task", "owner": "Baharul", "keywords": ["approv", "sign"], "due": "2026-12-10"},
+    {"source": "meetings/2026-12-04_design_review.txt", "kind": "meeting_request", "owner": null, "keywords": ["sync", "checkout", "design"], "due": null},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Neha", "keywords": ["retry"], "due": "2026-12-08"},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Amit", "keywords": ["staging"], "due": "2026-12-07"},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Priya", "keywords": ["onboarding"], "due": "2026-12-11"},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Baharul", "keywords": ["review", "webhook"], "due": "2026-12-08"},
+    {"source": "chats/payments.txt", "kind": "task", "owner": "Neha", "keywords": ["retry"], "due": "2026-12-08"},
+    {"source": "chats/payments.txt", "kind": "task", "owner": "Baharul", "keywords": ["review", "webhook"], "due": "2026-12-08"},
+    {"source": "emails/01_release_notes_request.txt", "kind": "task", "owner": "Baharul", "keywords": ["release notes"], "due": "2026-12-09"},
+    {"source": "emails/03_db_access_request.txt", "kind": "task", "owner": "Baharul", "keywords": ["access", "database", "db"], "due": "2026-12-08"}
+  ],
+  "optional": [
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Neha", "keywords": ["idempotency", "webhook"]},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Baharul", "keywords": ["release notes"]},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Priya", "keywords": ["checkout"]},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "task", "owner": "Amit", "keywords": ["regression"]},
+    {"source": "meetings/2026-12-07_monday_standup.txt", "kind": "decision", "owner": null, "keywords": ["release", "friday", "11"]},
+    {"source": "chats/payments.txt", "kind": "decision", "owner": null, "keywords": ["retry", "backoff", "idempotency"]},
+    {"source": "meetings/2026-12-04_design_review.txt", "kind": "decision", "owner": null, "keywords": ["sync", "thursday"]},
+    {"source": "meetings/2026-12-04_design_review.txt", "kind": "task", "owner": "Baharul", "keywords": ["sync", "meeting", "set up", "schedule"]},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Ravi", "keywords": ["roadmap"]},
+    {"source": "meetings/2026-12-04_friday_sprint_planning.txt", "kind": "task", "owner": "Neha", "keywords": ["retry"]}
+  ],
+  "planted_duplicates": [
+    {"name": "Payment retry bug fix (meeting + chat + Jira)", "jira": "VD-1", "sources": ["meetings/2026-12-07_monday_standup.txt", "chats/payments.txt", "jira:VD-1"]},
+    {"name": "Payment regression suite (meeting + email + Jira)", "jira": "VD-2", "sources": ["meetings/2026-12-04_friday_sprint_planning.txt", "emails/02_regression_plan.txt", "jira:VD-2"]},
+    {"name": "v2.4 release notes (meeting + email + chat)", "jira": null, "sources": ["meetings/2026-12-04_friday_sprint_planning.txt", "emails/01_release_notes_request.txt", "chats/release.txt"]}
+  ],
+  "must_not_merge": [
+    ["Implement idempotency keys on payment webhooks", "Review Neha's webhook idempotency PR"],
+    ["Final checkout mockups", "Share onboarding flow mockups"],
+    ["Write payment regression test suite", "Load test the payment service"]
+  ]
+}
