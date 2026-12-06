@@ -483,6 +483,8 @@ def _raise_p0() -> dict:
         key = jira.create_issue(P0_SUMMARY, "Customers are being charged twice when UPI payments time out. Raised from the Vaada demo.",
                                 "Highest", ["vaada-p0", "owner-neha", "effort-4h"], due=due, issue_type="Bug")
         issues = jira.search()  # Vaada notices the new issue by reading Jira again
+        if key not in {i["key"] for i in issues}:  # Jira search is eventually consistent: read the new issue directly
+            issues.append(jira.get_issue(key))
         pipeline.ingest_jira_live(c.store, get_ai(), issues)
         simulated = False
     else:

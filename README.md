@@ -63,9 +63,10 @@ The Render service runs in the **Virginia (US)** region: the Gemini free tier re
 | Due dates right (matched tasks) | — | 1.00 |
 | Planted duplicates merged | 3/3, no false merges | **3/3**, 0 false merges |
 | Scripted questions (typed chat, correct **and** names a source) | ≥ 8/10 | **9/10** |
-| P0 re-plan time (median of 5) | < 5 s | **1 ms** |
+| P0 re-plan time (median of 5) | < 5 s | **2 ms** |
+| Voice first-audio latency (real browser, after end of speech) | ≈ 2 s | **2.1 s** median (1 turns, gemini-4-live) |
 
-_Measured 06 Dec 2026 17:23 IST · extraction model `gemini-3.5-flash` (cached), chat model `gemini-3.5-flash-lite`. Full per-item output: [`eval/results.json`](eval/results.json)._
+_Measured 06 Dec 2026 17:28 IST · extraction model `gemini-3.5-flash` (cached), chat model `gemini-3.5-flash-lite`. Full per-item output: [`eval/results.json`](eval/results.json). The 10 questions were run before the final system-instruction tweak that asks Vaada to always name who decided (the one miss)._
 
 <details><summary>The 10 scripted questions and Vaada's answers</summary>
 

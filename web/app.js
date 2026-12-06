@@ -259,7 +259,7 @@ window.vaadaRefresh = refreshAll;
 export function addMsg(role, text, via) {
   const el = document.createElement("div");
   el.className = `msg ${role}`;
-  el.textContent = text;
+  el.appendChild(document.createTextNode(text)); // always a text node: live captions update it in place
   if (via) { const v = document.createElement("span"); v.className = "via"; v.textContent = via; el.appendChild(v); }
   $("#transcript").appendChild(el);
   $("#transcript").scrollTop = 1e9;

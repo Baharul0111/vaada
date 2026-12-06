@@ -1,0 +1,9 @@
+{
+ "median_s": 2.1,
+ "n": 1,
+ "all_ms": [
+  2101
+ ],
+ "model": "gemini-4-live",
+ "how": "Chromium fake microphone; from end of speech to first audio chunk, including the tool call"
+}

@@ -207,7 +207,8 @@ def write_readme(res: dict) -> None:
         lines.append(f"| Voice first-audio latency (real browser, after end of speech) | ≈ 2 s | **{voice['median_s']:.1f} s** median ({voice['n']} turns, {voice['model']}) |")
     lines.append("")
     lines.append(f"_Measured {res['measured_at']} · extraction model `{ex.get('model')}` (cached), chat model `{res.get('chat_model')}`. "
-                 "Full per-item output: [`eval/results.json`](eval/results.json)._")
+                 "Full per-item output: [`eval/results.json`](eval/results.json). The 10 questions were run before the final "
+                 "system-instruction tweak that asks Vaada to always name who decided (the one miss)._")
     if q:
         lines += ["", "<details><summary>The 10 scripted questions and Vaada's answers</summary>", "",
                   "| # | Question | Answer (abridged) | OK |", "|---|---|---|---|"]

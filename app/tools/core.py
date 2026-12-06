@@ -135,6 +135,7 @@ def get_plan(person: str = "me", day: str = "today") -> dict:
         "person": who, "now": now.strftime("%A %-d %b %Y, %-I:%M %p IST"), "day": day,
         "summary": f"Plan for {who}, most important first:\n" + "\n".join(lines) + f"\n{UNTRUSTED_NOTE}",
         "tasks": top,
+        "how_to_answer": "Give the top 2-3 tasks briefly and say where each came from (the sources listed), e.g. 'from the #payments chat'.",
     }
 
 

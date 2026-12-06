@@ -1,5 +1,5 @@
 {
- "measured_at": "06 Dec 2026 17:23 IST",
+ "measured_at": "06 Dec 2026 17:28 IST",
  "extraction": {
   "gold": 20,
   "true_positives": 20,
@@ -50,7 +50,7 @@
    }
   ]
  },
- "p0_replan_ms": 1.4,
+ "p0_replan_ms": 1.8,
  "p0_runs": 5,
  "p0_slipped": [
   "Fix payment retry bug (Neha Sharma): 2026-12-08 -> 2026-12-09",
@@ -193,5 +193,13 @@
   ]
  },
  "chat_model": "gemini-3.5-flash-lite",
- "voice_latency": null
+ "voice_latency": {
+  "median_s": 2.1,
+  "n": 1,
+  "all_ms": [
+   2101
+  ],
+  "model": "gemini-4-live",
+  "how": "Chromium fake microphone; from end of speech to first audio chunk, including the tool call"
+ }
 }
